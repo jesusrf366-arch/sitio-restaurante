@@ -1,1 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b26">
+  <meta name="description" content="Sabor Criollo: cocina venezolana hecha con cariño. Descubre nuestros platos, bebidas y especialidades.">
+  <title>Sabor Criollo | Tradición venezolana</title>
+  <style>
+    :root {
+      --green: #173d32;
+      --green-dark: #102b26;
+      --orange: #e87936;
+      --cream: #fff8eb;
+      --ink: #26332d;
+      --muted: #6d756e;
+      --white: #fff;
+      --shadow: 0 16px 38px rgba(27, 38, 31, .12);
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    .site-header {
+      min-height: 680px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(13, 35, 29, .86) 0%, rgba(13, 35, 29, .57) 48%, rgba(13, 35, 29, .15) 100%),
+        url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=2000&q=85") center 55% / cover;
+    }
+    .navbar {
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; letter-spacing: .03em; }
+    .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--orange); font-size: 22px; }
+    .brand-name { font-size: 1.15rem; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { text-decoration: none; font-size: .94rem; font-weight: 700; opacity: .94; }
+    .nav-links a:hover { color: #ffd2ae; }
+    .nav-cta { padding: 10px 17px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; }
+
+    .hero { flex: 1; display: flex; align-items: center; padding: 72px 0 110px; }
+    .hero-copy { max-width: 660px; }
+    .eyebrow { margin: 0 0 14px; color: #ffd3ad; text-transform: uppercase; letter-spacing: .18em; font-weight: 800; font-size: .78rem; }
+    h1 { margin: 0; max-width: 650px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.2rem, 8vw, 6.7rem); line-height: .98; letter-spacing: -.055em; }
+    .hero-copy > p:not(.eyebrow) { max-width: 520px; margin: 24px 0 30px; color: rgba(255,255,255,.88); font-size: 1.12rem; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 50px; padding: 13px 22px; border: 0; border-radius: 999px; background: var(--orange); color: var(--white); font-weight: 800; text-decoration: none; transition: transform .2s, background .2s; }
+    .button:hover { background: #d76525; transform: translateY(-2px); }
+    .button-outline { border: 1px solid rgba(255,255,255,.75); background: transparent; margin-left: 9px; }
+    .button-outline:hover { background: rgba(255,255,255,.12); }
+    .hero-note { position: absolute; right: max(20px, calc((100% - 1120px) / 2)); bottom: 28px; color: rgba(255,255,255,.78); font-size: .76rem; }
+
+    section { padding: 88px 0; }
+    .section-heading { max-width: 660px; margin: 0 auto 42px; text-align: center; }
+    .section-heading .eyebrow { color: var(--orange); }
+    h2 { margin: 0; color: var(--green-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.035em; }
+    .section-heading p { color: var(--muted); margin: 15px 0 0; }
+
+    .menu-section { background: var(--cream); }
+    .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .dish-card { overflow: hidden; border-radius: 18px; background: var(--white); box-shadow: var(--shadow); transition: transform .2s; }
+    .dish-card:hover { transform: translateY(-5px); }
+    .dish-image { width: 100%; height: 205px; object-fit: cover; background: #e8dfd1; }
+    .dish-info { padding: 20px 19px 22px; }
+    .dish-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .dish-title-row h3 { margin: 0; color: var(--green); font-size: 1.18rem; }
+    .price { color: var(--orange); white-space: nowrap; font-size: 1.05rem; font-weight: 900; }
+    .dish-info p { min-height: 52px; margin: 10px 0 0; color: var(--muted); font-size: .91rem; }
+    .menu-footnote { margin: 25px 0 0; text-align: center; color: var(--muted); font-size: .82rem; }
+
+    .mascot-section { overflow: hidden; background: #e6f0ee; }
+    .mascot-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+    .mascot-art { min-height: 420px; display: grid; place-items: center; position: relative; border-radius: 28px; background: radial-gradient(circle at 50% 40%, #d2e7ed 0, #9fc2cb 52%, #759da5 100%); }
+    .mascot-art::before, .mascot-art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+    .mascot-art::before { width: 300px; height: 300px; }
+    .mascot-art::after { width: 360px; height: 360px; }
+    .rei-illustration { position: relative; z-index: 1; width: min(340px, 85%); filter: drop-shadow(0 18px 16px rgba(28, 57, 65, .2)); }
+    .mascot-copy .eyebrow { color: #547f8c; }
+    .mascot-copy h2 { margin-bottom: 20px; }
+    .mascot-copy p { color: #586762; }
+    .mascot-quote { margin-top: 24px; padding-left: 17px; border-left: 3px solid var(--orange); color: var(--green); font-family: Georgia, serif; font-size: 1.16rem; font-style: italic; }
+    .mascot-caption { position: absolute; z-index: 2; bottom: 16px; color: rgba(16,43,38,.68); font-size: .75rem; }
+
+    .contact-section { padding: 75px 0; background: var(--green); color: var(--white); }
+    .contact-layout { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
+    .contact-section .eyebrow { color: #ffd3ad; }
+    .contact-section h2 { color: var(--white); }
+    .contact-section p { max-width: 560px; margin: 13px 0 0; color: rgba(255,255,255,.77); }
+    .whatsapp-button { flex: 0 0 auto; background: #25d366; color: #103c2b; }
+    .whatsapp-button:hover { background: #36e477; }
+    .contact-details { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 25px; color: rgba(255,255,255,.88); font-size: .92rem; }
+    .contact-details span { display: inline-flex; align-items: center; gap: 8px; }
+    footer { padding: 22px 0; background: #0c211c; color: rgba(255,255,255,.68); font-size: .82rem; text-align: center; }
+    footer p { margin: 0; }
+
+    @media (max-width: 900px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .mascot-layout { gap: 34px; }
+      .mascot-art { min-height: 360px; }
+    }
+    @media (max-width: 650px) {
+      .container, .navbar { width: min(100% - 32px, 1120px); }
+      .site-header { min-height: 650px; background-position: 58% center; }
+      .navbar { align-items: flex-start; }
+      .nav-links { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-links a { font-size: .8rem; }
+      .nav-links .nav-cta { padding: 7px 11px; }
+      .brand-name { font-size: .98rem; }
+      .brand-mark { width: 36px; height: 36px; }
+      .hero { padding: 58px 0 95px; }
+      .hero-copy > p:not(.eyebrow) { font-size: 1rem; }
+      .button-outline { margin: 10px 0 0; }
+      section { padding: 68px 0; }
+      .menu-grid { gap: 14px; }
+      .dish-image { height: 155px; }
+      .dish-info { padding: 15px 13px 17px; }
+      .dish-title-row { display: block; }
+      .price { display: block; margin-top: 3px; }
+      .dish-info p { min-height: 72px; font-size: .85rem; }
+      .mascot-layout { grid-template-columns: 1fr; }
+      .mascot-art { min-height: 340px; order: 2; }
+      .contact-layout { align-items: flex-start; flex-direction: column; }
+      .contact-details { gap: 12px 20px; }
+      .hero-note { font-size: .68rem; }
+    }
+    @media (max-width: 390px) {
+      .nav-links { max-width: 175px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .dish-image { height: 210px; }
+      .dish-info p { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Sabor Criollo, inicio">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Sabor Criollo</span>
+      </a>
+      <div class="nav-links">
+        <a href="#menu">Nuestro menú</a>
+        <a href="#mascota">La mascota</a>
+        <a class="nav-cta" href="#contacto">Contáctanos</a>
+      </div>
+    </nav>
+    <div class="container hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Tradición venezolana, hecha con cariño</p>
+        <h1>Un pedacito de Venezuela en cada bocado.</h1>
+        <p>Recetas de nuestra tierra, ingredientes frescos y ese sabor casero que siempre invita a volver.</p>
+        <a class="button" href="#menu">Descubre el menú <span aria-hidden="true">↓</span></a>
+        <a class="button button-outline" href="#contacto">Haz tu pedido</a>
+      </div>
+    </div>
+    <div class="hero-note">Cocina con raíces, sabor con corazón.</div>
+  </header>
+
+  <main>
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Recién hecho para ti</p>
+          <h2>Los favoritos de la casa</h2>
+          <p>Sabores venezolanos que reúnen a todos alrededor de la mesa.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="dish-card">
+            <img class="dish-image" src="https://images.unsplash.com/photo-1625938144755-652e08e359b7?auto=format&fit=crop&w=900&q=80" alt="Plato de carne y acompañantes inspirado en el pabellón criollo" loading="lazy">
+            <div class="dish-info">
+              <div class="dish-title-row"><h3>Pabellón Criollo</h3><span class="price">$12</span></div>
+              <p>Carne mechada, arroz, caraotas negras y tajadas dulces.</p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <img class="dish-image" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80" alt="Arepas doradas servidas para compartir" loading="lazy">
+            <div class="dish-info">
+              <div class="dish-title-row"><h3>Arepas</h3><span class="price">$7</span></div>
+              <p>Arepitas de maíz doradas, rellenas a tu gusto y con mucho sabor.</p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <img class="dish-image" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Parrilla con carnes y vegetales asados" loading="lazy">
+            <div class="dish-info">
+              <div class="dish-title-row"><h3>Parrilla Criolla</h3><span class="price">$18</span></div>
+              <p>Carnes a la brasa, yuca, ensalada fresca y guasacaca de la casa.</p>
+            </div>
+          </article>
+          <article class="dish-card">
+            <img class="dish-image" src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=80" alt="Jugo natural de frutas tropicales" loading="lazy">
+            <div class="dish-info">
+              <div class="dish-title-row"><h3>Jugo Natural</h3><span class="price">$4</span></div>
+              <p>Fruta fresca de temporada, preparada al momento. ¡Bien frío!</p>
+            </div>
+          </article>
+        </div>
+        <p class="menu-footnote">Precios referenciales en USD. Consulta disponibilidad y opciones del día al hacer tu pedido.</p>
+      </div>
+    </section>
+
+    <section class="mascot-section" id="mascota">
+      <div class="container mascot-layout">
+        <div class="mascot-art" role="img" aria-label="Ilustración original de Rei Ayanami, la mascota de Sabor Criollo">
+          <!-- Ilustración vectorial original inspirada en Rei Ayanami; no requiere archivos externos. -->
+          <svg class="rei-illustration" viewBox="0 0 360 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5e3ee"/><stop offset="1" stop-color="#6da5bd"/></linearGradient>
+              <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fafafa"/><stop offset="1" stop-color="#c9d6d9"/></linearGradient>
+            </defs>
+            <!-- shoulders and plugsuit -->
+            <path d="M83 392c5-67 38-105 97-105s92 38 97 105H83Z" fill="#536e9a"/>
+            <path d="M122 314c18-17 36-26 58-26s40 9 58 26l-17 78h-82l-17-78Z" fill="url(#suit)" stroke="#9aafb5" stroke-width="3"/>
+            <path d="m155 302 25 22 25-22-9 90h-32l-9-90Z" fill="#dce6e8"/>
+            <path d="M145 345h70M140 368h80" stroke="#9aaeb5" stroke-width="4"/>
+            <!-- neck -->
+            <path d="M153 258h54v56c-16 17-38 17-54 0v-56Z" fill="#f1c8b7"/>
+            <!-- hair silhouette -->
+            <path d="M103 163c-9-65 25-117 78-120 60-3 89 47 77 111l-7 125-38 30-7-104H146l-12 104-38-31 7-115Z" fill="url(#hair)" stroke="#558ba3" stroke-width="3"/>
+            <!-- face -->
+            <path d="M128 153c0-47 21-74 55-74s55 27 55 74v59c0 41-24 69-55 69s-55-28-55-69v-59Z" fill="#f7d8cb"/>
+            <!-- side locks -->
+            <path d="M126 131c-18 25-15 93-4 142l-28-18 9-111 23-38ZM237 128c20 30 14 99 5 145l27-19-9-111-23-37Z" fill="url(#hair)" stroke="#558ba3" stroke-width="2"/>
+            <!-- bangs -->
+            <path d="M112 149c-2-58 24-91 68-93 37-1 65 21 72 67-18-15-34-27-48-45-11 24-26 40-48 53 5-18 5-29 3-40-10 27-25 46-47 58Z" fill="url(#hair)" stroke="#558ba3" stroke-width="3"/>
+            <path d="M155 105c-2 23-9 39-23 51 24-9 40-27 47-53M191 97c6 21 19 36 38 48-15-20-20-38-19-55" fill="none" stroke="#c8edf3" stroke-width="7" stroke-linecap="round"/>
+            <!-- eyes -->
+            <path d="M143 185c10-9 23-9 33 0" fill="none" stroke="#665d60" stroke-width="4" stroke-linecap="round"/>
+            <path d="M194 185c10-9 23-9 33 0" fill="none" stroke="#665d60" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="160" cy="198" rx="8" ry="13" fill="#b84b55"/><ellipse cx="210" cy="198" rx="8" ry="13" fill="#b84b55"/>
+            <circle cx="162" cy="197" r="3" fill="#fff"/><circle cx="212" cy="197" r="3" fill="#fff"/>
+            <path d="M181 205v16M173 238c5 4 12 4 17 0" fill="none" stroke="#c38e83" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M128 176c10-5 20-6 31-4M201 172c11-2 21-1 31 4" fill="none" stroke="#6e8292" stroke-width="3" stroke-linecap="round"/>
+            <!-- red hair clips -->
+            <path d="m110 142 25-12 4 9-25 12zM235 137l24 13-5 9-24-13z" fill="#d85e69"/>
+          </svg>
+          <span class="mascot-caption">Una ilustración original para nuestra página</span>
+        </div>
+        <div class="mascot-copy">
+          <p class="eyebrow">Nuestra invitada especial</p>
+          <h2>Rei Ayanami te da la bienvenida</h2>
+          <p>Hasta nuestra tranquila guardiana azul tiene debilidad por una buena arepa. Rei es la mascota especial de Sabor Criollo: un guiño a quienes disfrutan el anime tanto como la comida hecha en casa.</p>
+          <p>Ven por tus sabores favoritos, quédate por el ambiente y comparte un momento delicioso con nosotros.</p>
+          <div class="mascot-quote">“Un buen plato siempre encuentra la manera de reunirnos.”</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+      <div class="container contact-layout">
+        <div>
+          <p class="eyebrow">Estamos para servirte</p>
+          <h2>¿Se te antojó algo?</h2>
+          <p>Escríbenos por WhatsApp para pedir, consultar el menú del día o reservar tu mesa.</p>
+          <div class="contact-details">
+            <span><span aria-hidden="true">⌖</span> Caracas, Venezuela</span>
+            <span><span aria-hidden="true">◷</span> Lun–Dom · 11:00 a. m.��9:00 p. m.</span>
+          </div>
+        </div>
+        <!-- Cambia 584120000000 por el número real de WhatsApp, con código de país y sin signos. -->
+        <a class="button whatsapp-button" href="https://wa.me/584120000000?text=Hola%2C%20Sabor%20Criollo.%20Quisiera%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" aria-label="Escribir a Sabor Criollo por WhatsApp">
+          <span aria-hidden="true">☏</span> Pide por WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container"><p>© 2025 Sabor Criollo · Hecho con sabor venezolano y mucho cariño.</p></div>
+  </footer>
+</body>
+</html>
